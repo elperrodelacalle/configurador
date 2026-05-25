@@ -468,60 +468,83 @@
   </div>
 
   <script>
+    const URLS = {
+      img1: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_4579-c32ee8f234266af95817797316040135-1024-1024.webp',
+      img2: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_4189-e491e55207db32b0f317797316109960-1024-1024.webp',
+      img3: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_3980-239b7f88143428800c17797316111088-1024-1024.webp',
+      img4: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_3933-4bac0674f4eae77eb617797316069109-1024-1024.webp',
+      img5: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_3911-8091381d1ed89f9b3a17797316110405-1024-1024.webp',
+      img6: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_3738-88cdcbba2f230ac8df17797316105784-1024-1024.webp',
+      img7: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_3629-5e13052cb2e69a054f17797316111169-1024-1024.webp',
+      img8: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_3509-ba93c02dd8ba9bb64317797316072408-1024-1024.webp',
+      img9: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_3414-fe5e91dd44916e48a217797316090283-1024-1024.webp',
+      img10: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_3134-8866463ffdb190b43317797316050470-1024-1024.webp',
+      img11: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_2997-cbc424d707acaf2f0a17797316108310-1024-1024.webp',
+      img12: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_2915-fe3c59fbd1fd8b94a917797316054313-1024-1024.webp',
+      img13: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_2796-1dd8b759c2791b28bc17797316113026-1024-1024.webp',
+      img14: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_2640-f7edd74b19c5bc3e9817797316103923-1024-1024.webp',
+      img15: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_2612-92e733cd5e9294bb3817797316078825-1024-1024.webp',
+      img16: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_2423-9f72c89f469f9ff44c17797316043391-1024-1024.webp',
+      img17: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_1919-6e5aae89f914e873f017797316073187-1024-1024.webp',
+      img18: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_1885-430f6e515007d2854917797316086031-1024-1024.webp',
+      img19: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_1841-75be89848e54a4037f17797316077142-1024-1024.webp',
+      img20: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/_mg_2721-3e008103d151c00ed117797316033221-1024-1024.webp'
+    };
+
     const PERROS = [
       {
-        nombre: 'Perro 1',
-        bio: 'Noble y protector',
-        slug: 'perro-1',
+        nombre: 'Rocky',
+        bio: 'Protector y leal',
+        slug: 'rocky',
         imagenes: {
-          'hombre-blanco': 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_4579-c32ee8f234266af95817797316040135-1024-1024.webp',
-          'hombre-negro': 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_4189-e491e55207db32b0f317797316109960-1024-1024.webp',
-          'mujer-blanco': 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_3980-239b7f88143428800c17797316111088-1024-1024.webp',
-          'mujer-negro': 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_3933-4bac0674f4eae77eb617797316069109-1024-1024.webp'
+          'hombre-blanco': URLS.img1,
+          'hombre-negro': URLS.img2,
+          'mujer-blanco': URLS.img3,
+          'mujer-negro': URLS.img4
         }
       },
       {
-        nombre: 'Perro 2',
-        bio: 'Energético y juguetón',
-        slug: 'perro-2',
+        nombre: 'Luna',
+        bio: 'Energética y juguetona',
+        slug: 'luna',
         imagenes: {
-          'hombre-blanco': 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_3911-8091381d1ed89f9b3a17797316110405-1024-1024.webp',
-          'hombre-negro': 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_3738-88cdcbba2f230ac8df17797316105784-1024-1024.webp',
-          'mujer-blanco': 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_3629-5e13052cb2e69a054f17797316111169-1024-1024.webp',
-          'mujer-negro': 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_3509-ba93c02dd8ba9bb64317797316072408-1024-1024.webp'
+          'hombre-blanco': URLS.img5,
+          'hombre-negro': URLS.img6,
+          'mujer-blanco': URLS.img7,
+          'mujer-negro': URLS.img8
         }
       },
       {
-        nombre: 'Perro 3',
-        bio: 'Cariñoso y leal',
-        slug: 'perro-3',
+        nombre: 'Max',
+        bio: 'Noble y tranquilo',
+        slug: 'max',
         imagenes: {
-          'hombre-blanco': 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_3414-fe5e91dd44916e48a217797316090283-1024-1024.webp',
-          'hombre-negro': 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_3134-8866463ffdb190b43317797316050470-1024-1024.webp',
-          'mujer-blanco': 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_2997-cbc424d707acaf2f0a17797316108310-1024-1024.webp',
-          'mujer-negro': 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_2915-fe3c59fbd1fd8b94a917797316054313-1024-1024.webp'
+          'hombre-blanco': URLS.img9,
+          'hombre-negro': URLS.img10,
+          'mujer-blanco': URLS.img11,
+          'mujer-negro': URLS.img12
         }
       },
       {
-        nombre: 'Perro 4',
-        bio: 'Tranquilo y amigable',
-        slug: 'perro-4',
+        nombre: 'Bella',
+        bio: 'Cariñosa y dulce',
+        slug: 'bella',
         imagenes: {
-          'hombre-blanco': 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_2796-1dd8b759c2791b28bc17797316113026-1024-1024.webp',
-          'hombre-negro': 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_2640-f7edd74b19c5bc3e9817797316103923-1024-1024.webp',
-          'mujer-blanco': 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_2612-92e733cd5e9294bb3817797316078825-1024-1024.webp',
-          'mujer-negro': 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_2423-9f72c89f469f9ff44c17797316043391-1024-1024.webp'
+          'hombre-blanco': URLS.img13,
+          'hombre-negro': URLS.img14,
+          'mujer-blanco': URLS.img15,
+          'mujer-negro': URLS.img16
         }
       },
       {
-        nombre: 'Perro 5',
-        bio: 'Aventurero y curioso',
-        slug: 'perro-5',
+        nombre: 'Bruno',
+        bio: 'Aventurero y valiente',
+        slug: 'bruno',
         imagenes: {
-          'hombre-blanco': 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_1919-6e5aae89f914e873f017797316073187-1024-1024.webp',
-          'hombre-negro': 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_1885-430f6e515007d2854917797316086031-1024-1024.webp',
-          'mujer-blanco': 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_1841-75be89848e54a4037f17797316077142-1024-1024.webp',
-          'mujer-negro': 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/_mg_2721-3e008103d151c00ed117797316033221-1024-1024.webp'
+          'hombre-blanco': URLS.img17,
+          'hombre-negro': URLS.img18,
+          'mujer-blanco': URLS.img19,
+          'mujer-negro': URLS.img20
         }
       }
     ];
