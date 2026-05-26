@@ -7,709 +7,227 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background: linear-gradient(135deg, #F1EFE8 0%, #FFF9F5 100%);
-      color: #2C2C2A;
-      line-height: 1.6;
-      min-height: 100vh;
-      padding: 16px;
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 48px;
-      padding: 32px 0;
-    }
-
-    header h1 {
-      font-size: 32px;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: #D85A30;
-    }
-
-    header p {
-      font-size: 16px;
-      color: #1D9E75;
-      font-weight: 500;
-    }
-
-    .contenedor-principal {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 48px;
-      margin-bottom: 48px;
-    }
-
-    @media (max-width: 768px) {
-      .contenedor-principal {
-        grid-template-columns: 1fr;
-        gap: 32px;
-      }
-    }
-
-    .panel-imagen {
-      position: sticky;
-      top: 20px;
-      height: fit-content;
-    }
-
-    .imagen-wrapper {
-      background: white;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-      margin-bottom: 24px;
-      position: relative;
-    }
-
-    #imagen-modelo {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 4/5;
-      object-fit: cover;
-      opacity: 1;
-      transition: opacity 0.3s ease-in-out;
-    }
-
-    .badge-perro {
-      position: absolute;
-      bottom: 16px;
-      left: 16px;
-      background: rgba(216, 90, 48, 0.95);
-      color: white;
-      padding: 12px 16px;
-      border-radius: 8px;
-      backdrop-filter: blur(4px);
-      opacity: 0;
-      transform: translateY(8px);
-      animation: slideUp 0.4s ease-out forwards;
-      animation-delay: 0.2s;
-    }
-
-    .badge-perro h3 {
-      font-size: 16px;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .badge-perro p {
-      font-size: 12px;
-      opacity: 0.95;
-      max-width: 200px;
-    }
-
-    @keyframes slideUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .panel-controles {
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
-    }
-
-    .seccion {
-      background: white;
-      padding: 24px;
-      border-radius: 12px;
-      border: 0.5px solid #E8E8E0;
-      opacity: 0;
-      animation: fadeInUp 0.5s ease-out forwards;
-    }
-
-    .seccion:nth-child(1) { animation-delay: 0.1s; }
-    .seccion:nth-child(2) { animation-delay: 0.2s; }
-    .seccion:nth-child(3) { animation-delay: 0.3s; }
-    .seccion:nth-child(4) { animation-delay: 0.4s; }
-    .seccion:nth-child(5) { animation-delay: 0.5s; }
-
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(12px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .seccion h2 {
-      font-size: 18px;
-      font-weight: 600;
-      margin-bottom: 16px;
-      color: #2C2C2A;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .step-counter {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 28px;
-      height: 28px;
-      background: #D85A30;
-      color: white;
-      border-radius: 50%;
-      font-weight: 600;
-      font-size: 12px;
-    }
-
-    .galeria-perros {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .perro-card {
-      aspect-ratio: 1;
-      border-radius: 8px;
-      overflow: hidden;
-      cursor: pointer;
-      border: 2px solid transparent;
-      transition: all 0.2s ease;
-      opacity: 0.75;
-      position: relative;
-    }
-
-    .perro-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .perro-card:hover {
-      opacity: 1;
-      transform: scale(1.05);
-    }
-
-    .perro-card.activo {
-      border-color: #D85A30;
-      border-width: 3px;
-      opacity: 1;
-    }
-
-    .perro-label {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(0, 0, 0, 0.6);
-      color: white;
-      font-size: 10px;
-      font-weight: 600;
-      padding: 4px 2px;
-      text-align: center;
-      transform: translateY(100%);
-      transition: transform 0.2s ease;
-    }
-
-    .perro-card:hover .perro-label,
-    .perro-card.activo .perro-label {
-      transform: translateY(0);
-    }
-
-    .search-box {
-      width: 100%;
-      padding: 10px 12px;
-      border: 0.5px solid #D3D1C7;
-      border-radius: 6px;
-      font-size: 14px;
-      margin-bottom: 12px;
-      font-family: 'Inter', sans-serif;
-    }
-
-    .search-box:focus {
-      outline: none;
-      border-color: #D85A30;
-      box-shadow: 0 0 0 3px rgba(216, 90, 48, 0.1);
-    }
-
-    .opciones {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-      gap: 12px;
-    }
-
-    .opcion {
-      padding: 12px 16px;
-      border: 1px solid #D3D1C7;
-      border-radius: 6px;
-      background: #F9F8F5;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      text-align: center;
-      font-weight: 500;
-      font-size: 14px;
-    }
-
-    .opcion:hover {
-      border-color: #D85A30;
-      background: rgba(216, 90, 48, 0.05);
-    }
-
-    .opcion.activo {
-      background: #D85A30;
-      color: white;
-      border-color: #D85A30;
-    }
-
-    .opcion:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .resumen-seleccion {
-      background: linear-gradient(135deg, #D85A30 0%, #C94620 100%);
-      color: white;
-      padding: 24px;
-      border-radius: 12px;
-      margin-bottom: 24px;
-    }
-
-    .resumen-seleccion h3 {
-      font-size: 16px;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-
-    .resumen-item {
-      display: flex;
-      justify-content: space-between;
-      padding: 8px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-      font-size: 14px;
-    }
-
-    .resumen-item:last-child {
-      border-bottom: none;
-    }
-
-    .resumen-item strong {
-      font-weight: 600;
-    }
-
-    .resumen-item.precio {
-      margin-top: 8px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.3);
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    .btn-principal {
-      width: 100%;
-      padding: 16px;
-      background: #D85A30;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .btn-principal:hover:not(:disabled) {
-      background: #C94620;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 16px rgba(216, 90, 48, 0.3);
-    }
-
-    .btn-principal:disabled {
-      background: #CCCCCC;
-      cursor: not-allowed;
-      opacity: 0.6;
-    }
-
-    .disponibilidad {
-      background: rgba(99, 153, 34, 0.1);
-      border-left: 3px solid #639922;
-      padding: 12px 16px;
-      border-radius: 4px;
-      font-size: 13px;
-      color: #3B6D11;
-      margin-top: 12px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 32px 0;
-      color: #888;
-      font-size: 13px;
-    }
-
-    footer a {
-      color: #D85A30;
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #F1EFE8 0%, #FFF9F5 100%); color: #2C2C2A; min-height: 100vh; padding: 16px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 40px; padding: 24px 0; }
+    header h1 { font-size: 32px; font-weight: 700; color: #D85A30; margin-bottom: 8px; }
+    header p { font-size: 16px; color: #1D9E75; font-weight: 500; }
+    .main { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+    @media (max-width: 768px) { .main { grid-template-columns: 1fr; } }
+    .panel-imagen { position: sticky; top: 20px; height: fit-content; }
+    .imagen-wrapper { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08); position: relative; }
+    #imagen-modelo { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; transition: opacity 0.3s ease; }
+    .badge { position: absolute; bottom: 16px; left: 16px; background: rgba(216,90,48,0.95); color: white; padding: 10px 14px; border-radius: 8px; opacity: 0; transition: opacity 0.3s; }
+    .badge h3 { font-size: 15px; font-weight: 600; }
+    .badge p { font-size: 11px; opacity: 0.9; }
+    .placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; aspect-ratio: 4/5; background: #f5f5f0; color: #aaa; font-size: 14px; gap: 12px; }
+    .placeholder span { font-size: 48px; }
+    .panel-controles { display: flex; flex-direction: column; gap: 24px; }
+    .seccion { background: white; padding: 20px; border-radius: 12px; border: 0.5px solid #E8E8E0; }
+    .seccion h2 { font-size: 17px; font-weight: 600; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .step { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; background: #D85A30; color: white; border-radius: 50%; font-size: 12px; font-weight: 700; }
+    .galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; max-height: 320px; overflow-y: auto; }
+    .perro-card { aspect-ratio: 1; border-radius: 8px; overflow: hidden; cursor: pointer; border: 2.5px solid transparent; transition: all 0.2s; opacity: 0.7; position: relative; }
+    .perro-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .perro-card:hover { opacity: 1; transform: scale(1.05); }
+    .perro-card.activo { border-color: #D85A30; opacity: 1; }
+    .perro-label { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.65); color: white; font-size: 9px; font-weight: 600; padding: 3px; text-align: center; transform: translateY(100%); transition: transform 0.2s; }
+    .perro-card:hover .perro-label, .perro-card.activo .perro-label { transform: translateY(0); }
+    .search { width: 100%; padding: 9px 12px; border: 1px solid #D3D1C7; border-radius: 6px; font-size: 14px; margin-bottom: 10px; font-family: 'Inter', sans-serif; }
+    .search:focus { outline: none; border-color: #D85A30; }
+    .opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .opcion { padding: 12px; border: 1px solid #D3D1C7; border-radius: 6px; background: #F9F8F5; cursor: pointer; text-align: center; font-weight: 500; font-size: 14px; transition: all 0.2s; font-family: 'Inter', sans-serif; }
+    .opcion:hover { border-color: #D85A30; }
+    .opcion.activo { background: #D85A30; color: white; border-color: #D85A30; }
+    .talles { grid-template-columns: repeat(4, 1fr); }
+    .resumen { background: linear-gradient(135deg, #D85A30, #C94620); color: white; padding: 20px; border-radius: 12px; }
+    .resumen h3 { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+    .res-item { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.2); font-size: 13px; }
+    .res-item:last-child { border: none; font-size: 17px; font-weight: 700; padding-top: 10px; margin-top: 4px; }
+    .btn { width: 100%; padding: 15px; background: #D85A30; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s; font-family: 'Inter', sans-serif; margin-top: 12px; }
+    .btn:hover:not(:disabled) { background: #C94620; transform: translateY(-2px); box-shadow: 0 8px 16px rgba(216,90,48,0.3); }
+    .btn:disabled { background: #ccc; cursor: not-allowed; }
+    .stock { background: rgba(99,153,34,0.1); border-left: 3px solid #639922; padding: 10px 14px; border-radius: 4px; font-size: 12px; color: #3B6D11; margin-top: 10px; }
+    footer { text-align: center; padding: 24px 0; color: #888; font-size: 13px; }
+    footer a { color: #D85A30; text-decoration: none; font-weight: 500; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>🐕 Arma tu remera</h1>
-      <p>Personaliza tu diseño en 4 pasos simples</p>
-    </header>
+<div class="container">
+  <header>
+    <h1>🐕 Arma tu remera</h1>
+    <p>Elegí tu perro favorito y personalizá tu diseño</p>
+  </header>
 
-    <div class="contenedor-principal">
-      <div class="panel-imagen">
-        <div class="imagen-wrapper">
-          <img id="imagen-modelo" src="" alt="Modelo con remera">
-          <div class="badge-perro" id="badge">
-            <h3 id="badge-nombre">Selecciona un perro</h3>
-            <p id="badge-bio"></p>
-          </div>
+  <div class="main">
+    <div class="panel-imagen">
+      <div class="imagen-wrapper">
+        <div class="placeholder" id="placeholder">
+          <span>🐕</span>
+          <p>Elegí un perro para ver la remera</p>
         </div>
-      </div>
-
-      <div class="panel-controles">
-        <div class="seccion">
-          <h2><span class="step-counter">1</span> ¿Qué perro te encanta?</h2>
-          <input type="text" class="search-box" id="search-perro" placeholder="Buscar perro..." aria-label="Buscar perro">
-          <div class="galeria-perros" id="galeria"></div>
-        </div>
-
-        <div class="seccion">
-          <h2><span class="step-counter">2</span> ¿Hombre o mujer?</h2>
-          <div class="opciones">
-            <button class="opcion" data-genero="hombre" aria-label="Remera para hombre">👨 Hombre</button>
-            <button class="opcion" data-genero="mujer" aria-label="Remera para mujer">👩 Mujer</button>
-          </div>
-        </div>
-
-        <div class="seccion">
-          <h2><span class="step-counter">3</span> ¿Qué color?</h2>
-          <div class="opciones">
-            <button class="opcion" data-color="blanco" aria-label="Remera blanca">⚪ Blanco</button>
-            <button class="opcion" data-color="negro" aria-label="Remera negra">⚫ Negro</button>
-          </div>
-        </div>
-
-        <div class="seccion">
-          <h2><span class="step-counter">4</span> ¿Qué talle?</h2>
-          <div class="opciones">
-            <button class="opcion" data-talle="S">S</button>
-            <button class="opcion" data-talle="M">M</button>
-            <button class="opcion" data-talle="L">L</button>
-            <button class="opcion" data-talle="XL">XL</button>
-          </div>
-        </div>
-
-        <div>
-          <div class="resumen-seleccion" id="resumen">
-            <h3>Tu selección</h3>
-            <div class="resumen-item">
-              <span>Perro:</span>
-              <strong id="res-perro">—</strong>
-            </div>
-            <div class="resumen-item">
-              <span>Género:</span>
-              <strong id="res-genero">—</strong>
-            </div>
-            <div class="resumen-item">
-              <span>Color:</span>
-              <strong id="res-color">—</strong>
-            </div>
-            <div class="resumen-item">
-              <span>Talle:</span>
-              <strong id="res-talle">—</strong>
-            </div>
-            <div class="resumen-item precio">
-              <span>Total:</span>
-              <strong>$25.000</strong>
-            </div>
-          </div>
-
-          <button id="btn-carrito" class="btn-principal" disabled>
-            🛒 Agregar al carrito
-          </button>
-
-          <div class="disponibilidad">
-            ✓ Disponible en stock • Envío en 3-5 días hábiles
-          </div>
+        <img id="imagen-modelo" src="" alt="Remera con perro" style="display:none">
+        <div class="badge" id="badge">
+          <h3 id="badge-nombre"></h3>
+          <p id="badge-bio"></p>
         </div>
       </div>
     </div>
 
-    <footer>
-      <p>El Perro de la Calle © 2026 • Cada compra ayuda a un perro en calle • <a href="https://instagram.com/elperrodelacalle">@elperrodelacalle</a></p>
-    </footer>
+    <div class="panel-controles">
+      <div class="seccion">
+        <h2><span class="step">1</span> ¿Qué perro te encanta?</h2>
+        <input type="text" class="search" id="search" placeholder="🔍 Buscar perro...">
+        <div class="galeria" id="galeria"></div>
+      </div>
+
+      <div class="seccion">
+        <h2><span class="step">2</span> ¿Qué color?</h2>
+        <div class="opciones">
+          <button class="opcion" data-color="blanco">⚪ Blanco</button>
+          <button class="opcion" data-color="negro">⚫ Negro</button>
+        </div>
+      </div>
+
+      <div class="seccion">
+        <h2><span class="step">3</span> ¿Qué talle?</h2>
+        <div class="opciones talles">
+          <button class="opcion" data-talle="S">S</button>
+          <button class="opcion" data-talle="M">M</button>
+          <button class="opcion" data-talle="L">L</button>
+          <button class="opcion" data-talle="XL">XL</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="resumen">
+          <h3>Tu selección</h3>
+          <div class="res-item"><span>Perro:</span><strong id="r-perro">—</strong></div>
+          <div class="res-item"><span>Color:</span><strong id="r-color">—</strong></div>
+          <div class="res-item"><span>Talle:</span><strong id="r-talle">—</strong></div>
+          <div class="res-item"><span>Total:</span><strong>$25.000</strong></div>
+        </div>
+        <button class="btn" id="btn-carrito" disabled>🛒 Agregar al carrito</button>
+        <div class="stock">✓ En stock · Envío en 3-5 días hábiles</div>
+      </div>
+    </div>
   </div>
 
-  <script>
-    const URLS = {
-      img1: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_4579-c32ee8f234266af95817797316040135-1024-1024.webp',
-      img2: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_4189-e491e55207db32b0f317797316109960-1024-1024.webp',
-      img3: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_3980-239b7f88143428800c17797316111088-1024-1024.webp',
-      img4: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_3933-4bac0674f4eae77eb617797316069109-1024-1024.webp',
-      img5: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_3911-8091381d1ed89f9b3a17797316110405-1024-1024.webp',
-      img6: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_3738-88cdcbba2f230ac8df17797316105784-1024-1024.webp',
-      img7: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_3629-5e13052cb2e69a054f17797316111169-1024-1024.webp',
-      img8: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_3509-ba93c02dd8ba9bb64317797316072408-1024-1024.webp',
-      img9: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_3414-fe5e91dd44916e48a217797316090283-1024-1024.webp',
-      img10: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_3134-8866463ffdb190b43317797316050470-1024-1024.webp',
-      img11: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_2997-cbc424d707acaf2f0a17797316108310-1024-1024.webp',
-      img12: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_2915-fe3c59fbd1fd8b94a917797316054313-1024-1024.webp',
-      img13: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_2796-1dd8b759c2791b28bc17797316113026-1024-1024.webp',
-      img14: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_2640-f7edd74b19c5bc3e9817797316103923-1024-1024.webp',
-      img15: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_2612-92e733cd5e9294bb3817797316078825-1024-1024.webp',
-      img16: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_2423-9f72c89f469f9ff44c17797316043391-1024-1024.webp',
-      img17: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_1919-6e5aae89f914e873f017797316073187-1024-1024.webp',
-      img18: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_1885-430f6e515007d2854917797316086031-1024-1024.webp',
-      img19: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_1841-75be89848e54a4037f17797316077142-1024-1024.webp',
-      img20: 'https://dcdn-us.mitiendanube.com/stores/006/343/778/products/_mg_2721-3e008103d151c00ed117797316033221-1024-1024.webp'
-    };
+  <footer>
+    <p>El Perro de la Calle © 2026 · Cada compra ayuda a un perro en calle · <a href="https://instagram.com/elperrodelacalle">@elperrodelacalle</a></p>
+  </footer>
+</div>
 
-    const PERROS = [
-      {
-        nombre: 'Rocky',
-        bio: 'Protector y leal',
-        slug: 'rocky',
-        imagenes: {
-          'hombre-blanco': URLS.img1,
-          'hombre-negro': URLS.img2,
-          'mujer-blanco': URLS.img3,
-          'mujer-negro': URLS.img4
-        }
-      },
-      {
-        nombre: 'Luna',
-        bio: 'Energética y juguetona',
-        slug: 'luna',
-        imagenes: {
-          'hombre-blanco': URLS.img5,
-          'hombre-negro': URLS.img6,
-          'mujer-blanco': URLS.img7,
-          'mujer-negro': URLS.img8
-        }
-      },
-      {
-        nombre: 'Max',
-        bio: 'Noble y tranquilo',
-        slug: 'max',
-        imagenes: {
-          'hombre-blanco': URLS.img9,
-          'hombre-negro': URLS.img10,
-          'mujer-blanco': URLS.img11,
-          'mujer-negro': URLS.img12
-        }
-      },
-      {
-        nombre: 'Bella',
-        bio: 'Cariñosa y dulce',
-        slug: 'bella',
-        imagenes: {
-          'hombre-blanco': URLS.img13,
-          'hombre-negro': URLS.img14,
-          'mujer-blanco': URLS.img15,
-          'mujer-negro': URLS.img16
-        }
-      },
-      {
-        nombre: 'Bruno',
-        bio: 'Aventurero y valiente',
-        slug: 'bruno',
-        imagenes: {
-          'hombre-blanco': URLS.img17,
-          'hombre-negro': URLS.img18,
-          'mujer-blanco': URLS.img19,
-          'mujer-negro': URLS.img20
-        }
-      }
-    ];
+<script>
+const PERROS = [
+  { nombre: "Papa", bio: "El grande y protector", foto: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_1919-3cc8ed60642a0f4b9617791475614613-1024-1024.jpg", blanco: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/71-9ff45e0c99f7d2699a17791475613788-1024-1024.png", negro: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/72-0801e5f0267c4c5d8217791475600042-1024-1024.webp" },
+  { nombre: "Isa", bio: "Energética y juguetona", foto: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_2423-668dda6f6d7dd2f51517791473807429-1024-1024.webp", blanco: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/68-88308643324d458a8817791474452496-1024-1024.webp", negro: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/67-9f1847212738ac0ecb17791474447507-1024-1024.webp" },
+  { nombre: "Munra", bio: "Noble y tranquila", foto: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_2612-fb70229c9197b3df3f17791472406942-1024-1024.webp", blanco: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/63-70f10c5e38505efe8f17791472409288-1024-1024.webp", negro: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/64-c1ad8f3d6d54b0d9f117791472402936-1024-1024.webp" },
+  { nombre: "Sergio", bio: "Cariñoso y leal", foto: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_2640-d39f7159befe826eae17791470984161-1024-1024.webp", blanco: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/57-6a90289824aa9dc55217791471541393-1024-1024.webp", negro: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/58-671c9c21ba620026a117791471534136-1024-1024.webp" },
+  { nombre: "Oto", bio: "Aventurero y curioso", foto: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_2796-d24acc374223ec0cde17791465270658-1024-1024.webp", blanco: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/55-8997976dbebb5139b117791465266911-1024-1024.webp", negro: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/56-14565782d05af6dfe517791465247987-1024-1024.webp" },
+  { nombre: "Jack", bio: "Amigable y sociable", foto: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_2915-6ad74d0b7c095d758f17791461232640-1024-1024.webp", blanco: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/50-f9abbd9365d097c97717791461602497-1024-1024.webp", negro: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/51-10bbf3a187f5356f0b17791461576857-1024-1024.webp" },
+  { nombre: "Dormilón", bio: "Dulce y relajado", foto: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_2997-9fc6e9d6742302cc9717791460600094-1024-1024.webp", blanco: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/46-bbea73c203d54c231017791460627925-1024-1024.webp", negro: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/47-489a31a2c814561e9f17791460596572-1024-1024.webp" },
+  { nombre: "Sam", bio: "Inteligente y atento", foto: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_3134-c26e611e4a470294d217791457048619-1024-1024.webp", blanco: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/42-7ba2e8df1f6d7ec86b17791457122771-1024-1024.webp", negro: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/44-1b44cd9b3c6cce471117791457095592-1024-1024.webp" },
+  { nombre: "Mini", bio: "Pequeña y valiente", foto: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_3414-4db317a548cf7722a617791452805506-1024-1024.webp", blanco: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/39-5cd26e1d9c334fe25117791458887231-1024-1024.webp", negro: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/40-8cf5edcbd22eea128017791458881650-1024-1024.webp" },
+  { nombre: "Sol", bio: "Radiante y alegre", foto: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_3629-736d72c14255e93ac717791451247049-1024-1024.webp", blanco: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/34-db741315a36c10f63317791450485832-1024-1024.webp", negro: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/33-8736a2a5d121c89ec117791450459352-1024-1024.webp" },
+  { nombre: "Silva", bio: "Misterioso y elegante", foto: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_3738-e36c0aee820aa9eadc17791436388450-1024-1024.webp", blanco: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/26-095b7ca61d71f750e117791436212135-1024-1024.webp", negro: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/25-b935d8fe7f82972fd517791436197666-1024-1024.webp" },
+  { nombre: "Pili", bio: "Vivaz y traviesa", foto: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_3933-be155b7c3602e6790417791429113495-1024-1024.webp", blanco: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/19-82557e26123fd666f517791429544123-1024-1024.webp", negro: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/20-d1b0843b43f3be375517791429540137-1024-1024.webp" },
+  { nombre: "Berna", bio: "Grande y protectora", foto: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_4189-483388d31d82c2fac717791426504056-1024-1024.webp", blanco: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/13-884aed841fb09ad8b717791426364095-1024-1024.webp", negro: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/14-c9ea218b619a7f61ce17791426357382-1024-1024.webp" },
+  { nombre: "Toby", bio: "Juguetón y activo", foto: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_3911-865fd48af01fa33aaf17788783174964-1024-1024.webp", blanco: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/22-5952246d1697e16f4017788783117624-1024-1024.webp", negro: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/24-d960a780bd1bd223ee17788783097799-1024-1024.webp" },
+  { nombre: "Milo", bio: "Tranquilo y soñador", foto: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_3980-b2606f7efcdcb8b5d417788780308829-1024-1024.webp", blanco: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/11-e2d8219258d393fb8317788779879120-1024-1024.webp", negro: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/9-c0d8993fd1940e808717788779869809-1024-1024.webp" },
+  { nombre: "Mar", bio: "Libre como el viento", foto: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_4579-3dc7e9586bfd9399c717788611308842-1024-1024.webp", blanco: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/6-4647085560a47c59ec17788610644133-1024-1024.webp", negro: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/8-109cb5f88cc485707617788610625474-1024-1024.webp" },
+  { nombre: "Toño", bio: "Leal y devoto", foto: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/img_1841-428c641943ebcafffc17788574480226-1024-1024.webp", blanco: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/1-52324f055695d293bd17788601361720-1024-1024.webp", negro: "https://dcdn-us.mitiendanube.com/stores/006/343/778/products/3-a531d2f047b26fd37517788601338879-1024-1024.webp" },
+];
 
-    const estado = {
-      perro: null,
-      genero: 'hombre',
-      color: 'blanco',
-      talle: null,
-      perrosVisibles: [...PERROS],
+let perroActivo = null;
+let colorActivo = null;
+let talleActivo = null;
 
-      completado() {
-        return this.perro && this.genero && this.color && this.talle;
-      },
+function renderGaleria(filtro = '') {
+  const galeria = document.getElementById('galeria');
+  const filtrados = PERROS.filter(p => p.nombre.toLowerCase().includes(filtro.toLowerCase()));
+  galeria.innerHTML = filtrados.map(p => `
+    <div class="perro-card ${perroActivo?.nombre === p.nombre ? 'activo' : ''}" data-nombre="${p.nombre}">
+      <img src="${p.foto}" alt="${p.nombre}" loading="lazy">
+      <div class="perro-label">${p.nombre}</div>
+    </div>
+  `).join('');
+  galeria.querySelectorAll('.perro-card').forEach(card => {
+    card.addEventListener('click', () => {
+      perroActivo = PERROS.find(p => p.nombre === card.dataset.nombre);
+      renderGaleria(document.getElementById('search').value);
+      actualizarImagen();
+      actualizarResumen();
+      actualizarBoton();
+    });
+  });
+}
 
-      actualizarPerro(perro) {
-        this.perro = perro;
-        this.actualizarUI();
-      },
+function actualizarImagen() {
+  const img = document.getElementById('imagen-modelo');
+  const placeholder = document.getElementById('placeholder');
+  const badge = document.getElementById('badge');
 
-      actualizarGenero(genero) {
-        this.genero = genero;
-        this.actualizarUI();
-      },
+  if (!perroActivo) return;
 
-      actualizarColor(color) {
-        this.color = color;
-        this.actualizarUI();
-      },
+  const url = colorActivo === 'negro' ? perroActivo.negro : perroActivo.blanco;
 
-      actualizarTalle(talle) {
-        this.talle = talle;
-        this.actualizarUI();
-      },
+  placeholder.style.display = 'none';
+  img.style.display = 'block';
+  img.style.opacity = '0';
+  setTimeout(() => {
+    img.src = url;
+    img.style.opacity = '1';
+  }, 150);
 
-      filtrarPerros(busqueda) {
-        const termino = busqueda.toLowerCase();
-        this.perrosVisibles = PERROS.filter(p =>
-          p.nombre.toLowerCase().includes(termino)
-        );
-        this.renderizarGaleria();
-      },
+  document.getElementById('badge-nombre').textContent = perroActivo.nombre;
+  document.getElementById('badge-bio').textContent = perroActivo.bio;
+  badge.style.opacity = '1';
+}
 
-      obtenerURLImagen() {
-        if (!this.perro) return '';
-        const variant = `${this.genero}-${this.color}`;
-        return this.perro.imagenes[variant];
-      },
+function actualizarResumen() {
+  document.getElementById('r-perro').textContent = perroActivo?.nombre || '—';
+  document.getElementById('r-color').textContent = colorActivo ? (colorActivo === 'blanco' ? '⚪ Blanco' : '⚫ Negro') : '—';
+  document.getElementById('r-talle').textContent = talleActivo || '—';
+}
 
-      actualizarUI() {
-        this.renderizarImagen();
-        this.renderizarBadge();
-        this.renderizarResumen();
-        this.actualizarBoton();
-      },
+function actualizarBoton() {
+  document.getElementById('btn-carrito').disabled = !(perroActivo && colorActivo && talleActivo);
+}
 
-      renderizarImagen() {
-        const img = document.getElementById('imagen-modelo');
-        const url = this.obtenerURLImagen();
-        if (url) {
-          img.style.opacity = '0';
-          setTimeout(() => {
-            img.src = url;
-            img.style.opacity = '1';
-          }, 150);
-        }
-      },
+// Inicializar
+renderGaleria();
 
-      renderizarBadge() {
-        const badge = document.getElementById('badge');
-        if (this.perro) {
-          document.getElementById('badge-nombre').textContent = this.perro.nombre;
-          document.getElementById('badge-bio').textContent = this.perro.bio;
-          badge.style.opacity = '1';
-        } else {
-          badge.style.opacity = '0';
-        }
-      },
+document.getElementById('search').addEventListener('input', e => renderGaleria(e.target.value));
 
-      renderizarResumen() {
-        document.getElementById('res-perro').textContent = this.perro?.nombre || '—';
-        document.getElementById('res-genero').textContent = this.genero === 'hombre' ? 'Hombre' : 'Mujer';
-        document.getElementById('res-color').textContent = this.color === 'blanco' ? 'Blanco' : 'Negro';
-        document.getElementById('res-talle').textContent = this.talle || '—';
-      },
+document.querySelectorAll('[data-color]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-color]').forEach(b => b.classList.remove('activo'));
+    btn.classList.add('activo');
+    colorActivo = btn.dataset.color;
+    actualizarImagen();
+    actualizarResumen();
+    actualizarBoton();
+  });
+});
 
-      actualizarBoton() {
-        const btn = document.getElementById('btn-carrito');
-        btn.disabled = !this.completado();
-      }
-    };
+document.querySelectorAll('[data-talle]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-talle]').forEach(b => b.classList.remove('activo'));
+    btn.classList.add('activo');
+    talleActivo = btn.dataset.talle;
+    actualizarResumen();
+    actualizarBoton();
+  });
+});
 
-    function renderizarGaleria() {
-      const galeria = document.getElementById('galeria');
-      galeria.innerHTML = estado.perrosVisibles.map(perro => `
-        <div class="perro-card ${estado.perro?.nombre === perro.nombre ? 'activo' : ''}" data-perro="${perro.nombre}">
-          <img src="${perro.imagenes['hombre-blanco']}" alt="${perro.nombre}">
-          <div class="perro-label">${perro.nombre}</div>
-        </div>
-      `).join('');
-
-      document.querySelectorAll('.perro-card').forEach(card => {
-        card.addEventListener('click', () => {
-          const nombre = card.dataset.perro;
-          const perro = PERROS.find(p => p.nombre === nombre);
-          if (perro) estado.actualizarPerro(perro);
-        });
-      });
-
-      document.querySelectorAll('.perro-card').forEach(card => {
-        if (estado.perro?.nombre === card.dataset.perro) {
-          card.classList.add('activo');
-        } else {
-          card.classList.remove('activo');
-        }
-      });
-    }
-
-    function inicializarControles() {
-      document.querySelectorAll('[data-genero]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('[data-genero]').forEach(b => b.classList.remove('activo'));
-          btn.classList.add('activo');
-          estado.actualizarGenero(btn.dataset.genero);
-        });
-      });
-
-      document.querySelectorAll('[data-color]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('[data-color]').forEach(b => b.classList.remove('activo'));
-          btn.classList.add('activo');
-          estado.actualizarColor(btn.dataset.color);
-        });
-      });
-
-      document.querySelectorAll('[data-talle]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('[data-talle]').forEach(b => b.classList.remove('activo'));
-          btn.classList.add('activo');
-          estado.actualizarTalle(btn.dataset.talle);
-        });
-      });
-
-      document.getElementById('search-perro').addEventListener('input', (e) => {
-        estado.filtrarPerros(e.target.value);
-      });
-
-      document.getElementById('btn-carrito').addEventListener('click', () => {
-        if (estado.completado()) {
-          const url = `https://elperrodelacalle.mitiendanube.com/productos/${estado.perro.slug}/?genero=${estado.genero}&color=${estado.color}&talle=${estado.talle}`;
-          window.location.href = url;
-        }
-      });
-    }
-
-    function iniciarApp() {
-      renderizarGaleria();
-      inicializarControles();
-      estado.actualizarUI();
-
-      document.querySelector('[data-genero="hombre"]')?.classList.add('activo');
-      document.querySelector('[data-color="blanco"]')?.classList.add('activo');
-    }
-
-    document.addEventListener('DOMContentLoaded', iniciarApp);
-  </script>
+document.getElementById('btn-carrito').addEventListener('click', () => {
+  if (perroActivo && colorActivo && talleActivo) {
+    const url = `https://elperrodelacalle.mitiendanube.com/productos/${perroActivo.nombre.toLowerCase()}/`;
+    window.open(url, '_blank');
+  }
+});
+</script>
 </body>
 </html>
